@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BioLab — Documentation biologique</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><span class="brand-icon">＋</span><div><strong>BioLab</strong><small>Documentation de laboratoire</small></div></div>
+  <div class="top-actions"><span class="status"><i></i> API locale</span><button id="refreshBtn" class="outline">Actualiser</button></div>
+</header>
+<div class="layout">
+  <aside class="sidebar">
+    <p class="side-label">ESPACE DE TRAVAIL</p>
+    <button class="nav active" data-view="catalogue">▦ <span>Catalogue des analyses</span></button>
+    <button class="nav" data-view="ressources">⌕ <span>Ressources scientifiques</span></button>
+    <button class="nav" data-view="guide">▤ <span>Programme de formation</span></button>
+    <div class="side-bottom"><div class="side-card"><b>BioLab v1.0</b><p>Référentiel pédagogique<br>Hématologie · Biochimie · Bactériologie</p></div></div>
+  </aside>
+  <main>
+    <section id="catalogueView">
+      <div class="hero">
+        <div><p class="eyebrow">PLATEFORME DE DOCUMENTATION</p><h1>Analyses biologiques</h1>
+        <p class="sub">Techniques, méthodes, protocoles pédagogiques et fiches techniques.</p></div>
+        <div class="hero-mark">✚</div>
+      </div>
+      <div class="stats" id="stats"></div>
+      <div class="toolbar">
+        <div class="search-wrap"><span>⌕</span><input id="searchInput" placeholder="Rechercher une analyse, une méthode, un paramètre..."></div>
+        <select id="domainFilter"><option>Tous</option><option>Hématologie</option><option>Biochimie</option><option>Bactériologie</option></select>
+      </div>
+      <div class="section-head"><div><h2>Répertoire des analyses</h2><p>Choisissez une analyse pour consulter sa fiche technique.</p></div><span id="resultCount" class="count"></span></div>
+      <div id="analysisGrid" class="analysis-grid"><div class="loading">Chargement du catalogue...</div></div>
+    </section>
+    <section id="detailView" class="hidden">
+      <button id="backBtn" class="back">← Retour au catalogue</button>
+      <div id="detailContent"></div>
+    </section>
+    <section id="guideView" class="hidden"><div class="hero compact"><div><p class="eyebrow">PARCOURS PÉDAGOGIQUE</p><h1>Programme de formation</h1><p class="sub">Les connaissances à acquérir dans chaque spécialité.</p></div></div><div id="guideContent" class="resource-grid"></div><div class="notice"><b>Glossaire à consulter</b><p>Pré-analytique : étapes avant l’analyse. Analytique : réalisation de la mesure. Post-analytique : validation et communication du résultat. CQI : contrôle qualité interne. EEQ : évaluation externe de la qualité. LOINC : nomenclature des observations et examens.</p></div></section>
+    <section id="ressourcesView" class="hidden">
+      <div class="hero compact"><div><p class="eyebrow">CONNEXION AUX BASES DOCUMENTAIRES</p><h1>Ressources scientifiques</h1><p class="sub">Interroger des ressources externes sans intelligence artificielle.</p></div></div>
+      <div class="resource-grid">
+        <article class="resource-card"><div class="resource-icon">N</div><h3>NCBI PubMed</h3><p>Recherche de publications scientifiques biomédicales par mots-clés.</p>
+          <div class="inline-form"><input id="pubmedQuery" placeholder="Ex. blood smear, urine culture"><button id="pubmedBtn">Rechercher</button></div>
+          <div id="pubmedResults" class="external-results"></div><a href="https://pubmed.ncbi.nlm.nih.gov/" target="_blank">Ouvrir PubMed ↗</a></article>
+        <article class="resource-card"><div class="resource-icon">M</div><h3>MedlinePlus Connect</h3><p>Documentation associée à certains examens identifiés par un code LOINC.</p>
+          <div class="inline-form"><input id="loincQuery" placeholder="Ex. 2345-7"><button id="medlineBtn">Rechercher</button></div>
+          <div id="medlineResults" class="external-results"></div><a href="https://medlineplus.gov/" target="_blank">Ouvrir MedlinePlus ↗</a></article>
+      </div>
+      <div class="notice"><b>À savoir</b><p>Les API externes ne couvrent pas toutes les analyses et peuvent ne retourner aucun résultat. Les articles et pages externes sont des sources documentaires, pas des protocoles opératoires validés pour votre laboratoire.</p></div>
+    </section>
+    <footer>BioLab · Application pédagogique · Les protocoles doivent être validés par le biologiste responsable.</footer>
+  </main>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
